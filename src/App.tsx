@@ -7,6 +7,9 @@ import Welcome from "./pages/Welcome.tsx";
 import Index from "./pages/Index.tsx";
 import NotFound from "./pages/NotFound.tsx";
 
+import { CloudTransitionProvider } from "./hooks/useCloudTransition.tsx";
+import CloudTransition from "./components/CloudTransition.tsx";
+
 const queryClient = new QueryClient();
 
 const App = () => (
@@ -15,12 +18,15 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Welcome />} />
-          <Route path="/nakath" element={<Index />} />
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-          <Route path="*" element={<NotFound />} />
-        </Routes>
+        <CloudTransitionProvider>
+          <CloudTransition />
+          <Routes>
+            <Route path="/" element={<Welcome />} />
+            <Route path="/nakath" element={<Index />} />
+            {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </CloudTransitionProvider>
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>
