@@ -32,8 +32,15 @@ export const CloudTransitionProvider: React.FC<{ children: ReactNode }> = ({ chi
     setIsTransitioning(false);
   }, []);
 
+  const contextValue = React.useMemo(() => ({
+    isTransitioning,
+    triggerTransition,
+    onFullyCovered,
+    onAnimationEnd
+  }), [isTransitioning, triggerTransition, onFullyCovered, onAnimationEnd]);
+
   return (
-    <CloudTransitionContext.Provider value={{ isTransitioning, triggerTransition, onFullyCovered, onAnimationEnd }}>
+    <CloudTransitionContext.Provider value={contextValue}>
       {children}
     </CloudTransitionContext.Provider>
   );

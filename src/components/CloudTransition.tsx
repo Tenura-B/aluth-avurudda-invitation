@@ -11,7 +11,9 @@ const CloudTransition: React.FC = () => {
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (isTransitioning) {
+    if (!isTransitioning) return;
+
+    const ctx = gsap.context(() => {
       const tl = gsap.timeline({
         onComplete: onAnimationEnd
       });
@@ -20,7 +22,7 @@ const CloudTransition: React.FC = () => {
       gsap.set(containerRef.current, { 
         display: 'block', 
         opacity: 1,
-        pointerEvents: 'auto' // Block interactions during transition
+        pointerEvents: 'auto'
       });
       gsap.set(leftCloudRef.current, { x: '-100%' });
       gsap.set(rightCloudRef.current, { x: '100%' });
@@ -28,31 +30,31 @@ const CloudTransition: React.FC = () => {
       // Closing animation
       tl.to([leftCloudRef.current, rightCloudRef.current], {
         x: '0%',
-        duration: 1.0, // Slightly faster
-        ease: 'power3.inOut',
+        duration: 0.8,
+        ease: 'power2.inOut',
         onComplete: onFullyCovered
       });
 
       // Stay covered for a brief moment
-      tl.to({}, { duration: 0.1 });
+      tl.to({}, { duration: 0.2 });
 
       // Opening animation
       tl.to(leftCloudRef.current, {
         x: '-100%',
-        duration: 1.0,
-        ease: 'power3.inOut'
-      }, '+=0.1');
+        duration: 0.8,
+        ease: 'power2.out'
+      });
 
       tl.to(rightCloudRef.current, {
         x: '100%',
-        duration: 1.0,
-        ease: 'power3.inOut'
+        duration: 0.8,
+        ease: 'power2.out'
       }, '<');
 
       // Hide container at the end
       tl.to(containerRef.current, {
         opacity: 0,
-        duration: 0.2,
+        duration: 0.3,
         onComplete: () => {
           gsap.set(containerRef.current, { 
             display: 'none',
@@ -60,7 +62,9 @@ const CloudTransition: React.FC = () => {
           });
         }
       });
-    }
+    }, containerRef);
+
+    return () => ctx.revert(); // Cleanup GSAP
   }, [isTransitioning, onFullyCovered, onAnimationEnd]);
 
   return (

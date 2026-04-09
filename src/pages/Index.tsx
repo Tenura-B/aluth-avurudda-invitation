@@ -4,6 +4,7 @@ import boy from "@/assets/boy.png";
 import girl from "@/assets/girl.png";
 import CountdownTimer from "@/components/CountdownTimer";
 import TimelineCard from "@/components/TimelineCard";
+import rabanVideo from "@/assets/raban.mp4";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -88,17 +89,30 @@ const Index = () => {
         <img src={boy} alt="Boy" className="w-full" />
       </div>
 
+      {/* Raban Video Overlay - Full Width */}
+      <div className="w-full h-[28rem] md:h-[48rem] overflow-hidden animate-fade-in-down z-0 relative">
+        <video 
+          src={rabanVideo} 
+          autoPlay 
+          muted 
+          loop 
+          playsInline
+          className="w-full h-full object-cover opacity-80"
+          style={{ maskImage: 'linear-gradient(to bottom, black 70%, transparent 100%)', WebkitMaskImage: 'linear-gradient(to bottom, black 70%, transparent 100%)' }}
+        />
+      </div>
+
       {/* Content */}
-      <div className="relative z-10 flex flex-col items-center px-4 py-12 md:py-16">
+      <div className="relative z-10 flex flex-col items-center px-4 py-8 md:py-12 -mt-8 md:-mt-12">
         {/* Title */}
-        <div className="text-center mb-6 md:mb-10 animate-fade-in-up">
-          <p className="text-secondary text-base md:text-xl mt-4 font-bold animate-pulse tracking-wide uppercase">
+        <div className="text-center pt-8 md:pt-12 mb-6 md:mb-10 animate-fade-in-up">
+          <p className="text-secondary text-xl md:text-3xl mt-4 font-bold animate-pulse tracking-wide uppercase">
             සිංහල අලුත් අවුරුදු උදාවීමට දැන්
           </p>
         </div>
 
         {/* Major Countdown Area */}
-        <div className="mb-16 md:mb-24 animate-fade-in" style={{ animationDelay: "0.2s" }}>
+        <div className="-mt-4 md:-mt-8 mb-16 md:mb-24 animate-fade-in" style={{ animationDelay: "0.2s" }}>
           <CountdownTimer targetDate="2026-04-14T09:32:00" />
         </div>
 
