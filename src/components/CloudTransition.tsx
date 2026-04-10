@@ -1,13 +1,12 @@
 import React, { useEffect, useRef } from 'react';
 import { useCloudTransition } from '@/hooks/useCloudTransition.tsx';
 import gsap from 'gsap';
-import cloud3 from '@/assets/cloud 3.png';
-import cloud4 from '@/assets/cloud 4.png';
+import athu from '@/assets/athu.png';
 
 const CloudTransition: React.FC = () => {
   const { isTransitioning, onFullyCovered, onAnimationEnd } = useCloudTransition();
-  const leftCloudRef = useRef<HTMLDivElement>(null);
-  const rightCloudRef = useRef<HTMLDivElement>(null);
+  const topBranchRef = useRef<HTMLDivElement>(null);
+  const bottomBranchRef = useRef<HTMLDivElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -19,44 +18,41 @@ const CloudTransition: React.FC = () => {
       });
 
       // Reset positions and show container
-      gsap.set(containerRef.current, { 
-        display: 'block', 
+      gsap.set(containerRef.current, {
+        display: 'block',
         opacity: 1,
         pointerEvents: 'auto'
       });
-      gsap.set(leftCloudRef.current, { x: '-100%' });
-      gsap.set(rightCloudRef.current, { x: '100%' });
 
-      // Closing animation
-      tl.to([leftCloudRef.current, rightCloudRef.current], {
-        x: '0%',
-        duration: 0.8,
-        ease: 'power2.inOut',
-        onComplete: onFullyCovered
+      // Set branches to be fixed at center immediately
+      gsap.set(topBranchRef.current, { x: '0%', y: '0%' });
+      gsap.set(bottomBranchRef.current, { x: '0%', y: '0%' });
+
+      // Trigger navigation while branches are covering the screen
+      tl.call(onFullyCovered);
+
+      // Stay fixed at center for some time like a stage reveal
+      tl.to({}, { duration: 1.0 });
+
+      // Opening animation: gradually move UP and DOWN to reveal the scene (Slowly)
+      tl.to(topBranchRef.current, {
+        y: '-100%',
+        duration: 3.0,
+        ease: 'power2.inOut'
       });
 
-      // Stay covered for a brief moment
-      tl.to({}, { duration: 0.2 });
-
-      // Opening animation
-      tl.to(leftCloudRef.current, {
-        x: '-100%',
-        duration: 0.8,
-        ease: 'power2.out'
-      });
-
-      tl.to(rightCloudRef.current, {
-        x: '100%',
-        duration: 0.8,
-        ease: 'power2.out'
+      tl.to(bottomBranchRef.current, {
+        y: '100%',
+        duration: 3.0,
+        ease: 'power2.inOut'
       }, '<');
 
       // Hide container at the end
       tl.to(containerRef.current, {
         opacity: 0,
-        duration: 0.3,
+        duration: 0.5,
         onComplete: () => {
-          gsap.set(containerRef.current, { 
+          gsap.set(containerRef.current, {
             display: 'none',
             pointerEvents: 'none'
           });
@@ -64,37 +60,35 @@ const CloudTransition: React.FC = () => {
       });
     }, containerRef);
 
-    return () => ctx.revert(); // Cleanup GSAP
+    return () => ctx.revert();
   }, [isTransitioning, onFullyCovered, onAnimationEnd]);
 
   return (
     <div
       ref={containerRef}
-      className="fixed inset-0 z-[100] pointer-events-none overflow-hidden hidden"
+      className="fixed inset-0 z-[100] pointer-events-none overflow-hidden hidden bg-black/40"
     >
-      {/* Left Cloud */}
+      {/* Top Branch */}
       <div
-        ref={leftCloudRef}
-        className="absolute top-0 left-0 w-[70%] h-full flex items-center justify-end"
-        style={{ transform: 'translateX(-100%)' }}
+        ref={topBranchRef}
+        className="absolute top-0 left-0 w-full h-[60%] flex items-start justify-center"
       >
-        <img 
-          src={cloud3} 
-          alt="" 
-          className="h-[150%] w-auto max-w-none object-contain translate-x-1/4 scale-[2]" 
+        <img
+          src={athu}
+          alt=""
+          className="w-[150%] max-w-none h-full object-contain -translate-y-12 rotate-[45deg]"
         />
       </div>
 
-      {/* Right Cloud */}
+      {/* Bottom Branch */}
       <div
-        ref={rightCloudRef}
-        className="absolute top-0 right-0 w-[70%] h-full flex items-center justify-start"
-        style={{ transform: 'translateX(100%)' }}
+        ref={bottomBranchRef}
+        className="absolute bottom-0 left-0 w-full h-[60%] flex items-end justify-end md:justify-center"
       >
-        <img 
-          src={cloud4} 
-          alt="" 
-          className="h-[150%] w-auto max-w-none object-contain -translate-x-1/4 scale-[2] scale-x-[-1]" 
+        <img
+          src={athu}
+          alt=""
+          className="w-[200%] md:w-[180%] max-w-none h-full object-contain rotate-[180deg] translate-y-4 md:-translate-y-32 -translate-x-[15%] md:translate-x-0"
         />
       </div>
     </div>

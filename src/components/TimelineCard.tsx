@@ -1,6 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import kiri from "@/assets/kiri.jpeg";
+import boilVideo from "@/assets/boil.mp4";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -10,18 +12,34 @@ interface TimelineCardProps {
   timeLabel: string;
   targetTime: string;
   description: string;
+  image?: string;
+  video?: string;
+  mobileHeight?: string;
 }
 
-const TimelineCard: React.FC<TimelineCardProps> = ({ 
-  sinhala, 
-  tamil, 
-  timeLabel, 
-  targetTime, 
-  description, 
+const TimelineCard: React.FC<TimelineCardProps> = ({
+  sinhala,
+  tamil,
+  timeLabel,
+  targetTime,
+  description,
+  image,
+  video,
+  mobileHeight,
 }) => {
   const [timeLeft, setTimeLeft] = useState<{ d: number; h: number; m: number; s: number } | null>(null);
-  const dotRef = useRef<HTMLDivElement>(null);
+  const [isHovering, setIsHovering] = useState(false);
   const contentRef = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    if (video && isHovering && videoRef.current) {
+      videoRef.current.play().catch(err => console.log("Video play failed:", err));
+    } else if (videoRef.current) {
+      videoRef.current.pause();
+      videoRef.current.currentTime = 0;
+    }
+  }, [isHovering, video]);
 
   useEffect(() => {
     // Local countdown logic
@@ -41,42 +59,24 @@ const TimelineCard: React.FC<TimelineCardProps> = ({
     const timer = setInterval(() => setTimeLeft(calculateTime()), 1000);
     setTimeLeft(calculateTime());
 
-    // Scroll animation for activation
-    if (dotRef.current && contentRef.current) {
-      gsap.fromTo(dotRef.current, 
-        { scale: 0.5, opacity: 0.3, backgroundColor: '#cbd5e1' },
-        { 
-          scale: 1, 
-          opacity: 1, 
-          backgroundColor: '#f39c12',
-          duration: 0.5,
-          scrollTrigger: {
-            trigger: dotRef.current,
-            start: "top 80%",
-            toggleActions: "play none none reverse"
-          }
+    gsap.fromTo(contentRef.current,
+      { opacity: 0.4, x: -10 },
+      {
+        opacity: 1,
+        x: 0,
+        duration: 0.8,
+        scrollTrigger: {
+          trigger: contentRef.current,
+          start: "top 85%",
+          toggleActions: "play none none reverse"
         }
-      );
-
-      gsap.fromTo(contentRef.current,
-        { opacity: 0.4, x: -10 },
-        {
-          opacity: 1,
-          x: 0,
-          duration: 0.8,
-          scrollTrigger: {
-            trigger: contentRef.current,
-            start: "top 85%",
-            toggleActions: "play none none reverse"
-          }
-        }
-      );
-    }
+      }
+    );
 
     return () => {
       clearInterval(timer);
       ScrollTrigger.getAll().forEach(st => {
-        if (st.vars.trigger === dotRef.current || st.vars.trigger === contentRef.current) {
+        if (st.vars.trigger === contentRef.current) {
           st.kill();
         }
       });
@@ -84,35 +84,50 @@ const TimelineCard: React.FC<TimelineCardProps> = ({
   }, [targetTime]);
 
   return (
-    <div className="relative flex w-full mb-10 pl-[50px]">
-      {/* Timeline Dot */}
-      <div className="absolute left-[12px] top-1.5 z-10">
-        <div 
-          ref={dotRef}
-          className="w-4 h-4 rounded-full bg-slate-300 border-2 border-white shadow-sm transition-colors duration-500"
-        >
-        </div>
-      </div>
+    <div className="relative flex w-full mb-16 px-4 md:px-0">
+      <div ref={contentRef} className="flex flex-col w-full transition-all duration-700">
+        <h3 className="text-3xl md:text-5xl font-bold leading-tight mb-2" style={{ color: '#cc9547' }}>{sinhala}</h3>
+        <p className="text-base md:text-lg text-secondary font-medium mb-1">{tamil}</p>
 
-      {/* Minimalism Content */}
-      <div ref={contentRef} className="flex flex-col transition-all duration-700">
-        <h3 className="text-lg md:text-xl font-bold text-primary leading-tight">{sinhala}</h3>
-        <p className="text-xs md:text-sm text-secondary font-medium mb-1">{tamil}</p>
-        
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mt-1">
-          <p className="text-accent font-bold text-sm">{timeLabel}</p>
-          
-          {/* Simple Text Countdown */}
-          {timeLeft ? (
-            <div className="text-xs font-bold text-primary/70 bg-primary/5 px-2 py-0.5 rounded border border-primary/10">
-              තව {timeLeft.d}d {timeLeft.h}h {timeLeft.m}m
-            </div>
-          ) : (
-            <span className="text-[10px] uppercase font-bold text-emerald-600 bg-emerald-50 px-2 rounded-full">අවසන්</span>
+        {/* Boxed Image/Video Container */}
+        <div
+          className="my-4 overflow-hidden rounded-xl relative group cursor-pointer max-w-md bg-amber-950/5"
+          onMouseEnter={() => setIsHovering(true)}
+          onMouseLeave={() => setIsHovering(false)}
+        >
+          <img 
+            src={image || kiri} 
+            alt="Thumbnail" 
+            className={`w-full ${mobileHeight || 'h-64'} md:h-80 lg:h-96 object-cover transition-all duration-700 ${video && isHovering ? 'opacity-0 scale-105' : 'opacity-100 scale-100'}`}
+          />
+          {video && (
+            <video
+              ref={videoRef}
+              src={video}
+              muted
+              loop
+              playsInline
+              className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ${isHovering ? 'opacity-100' : 'opacity-0'}`}
+            />
           )}
         </div>
 
-        <p className="text-xs text-muted-foreground mt-2 max-w-2xl leading-relaxed">{description}</p>
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-2 mt-2">
+          <p className="text-accent font-bold text-lg md:text-2xl tracking-wide">{timeLabel}</p>
+
+          {/* Detailed Text Countdown */}
+          {timeLeft ? (
+            <div className="text-sm font-bold text-primary/80 bg-primary/10 px-4 py-1 rounded-full">
+              තව {timeLeft.d}d {timeLeft.h}h {timeLeft.m}m {timeLeft.s}s
+            </div>
+          ) : (
+            <span className="text-xs uppercase font-bold text-emerald-700 bg-emerald-50 px-4 py-1 rounded-full">අවසන්</span>
+          )}
+        </div>
+
+        <p className="text-base md:text-xl text-muted-foreground mt-6 max-w-3xl leading-relaxed font-medium">
+          {description}
+        </p>
       </div>
     </div>
   );

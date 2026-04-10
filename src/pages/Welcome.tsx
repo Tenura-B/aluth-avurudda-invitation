@@ -1,4 +1,5 @@
-import bgImage from "@/assets/bg.jpeg";
+
+import Mandala from "@/assets/Mandala.png";
 import sun from "@/assets/sun.png";
 import men from "@/assets/men.png";
 import women from "@/assets/women.png";
@@ -17,10 +18,15 @@ const Welcome = () => {
 
   return (
     <div
-      className="min-h-screen bg-cover bg-center bg-no-repeat relative overflow-hidden flex flex-col items-center justify-center"
-      style={{ backgroundImage: `url(${bgImage})` }}
+      className="min-h-screen relative overflow-hidden flex flex-col items-center justify-center"
+      style={{ background: 'linear-gradient(90deg, #EEC56B 0%, #DBC46E 50%, #D5A75B 100%)' }}
     >
       <FireworkEffect onBurst={() => setShowContent(true)} />
+
+      {/* Background Mandala */}
+      <div className="absolute top-0 left-0 w-64 md:w-96 lg:w-[30rem] opacity-60 z-0 pointer-events-none animate-spin-slow">
+        <img src={Mandala} alt="Mandala" className="w-full -translate-x-1/4 -translate-y-1/4" />
+      </div>
 
       <div className={`transition-all duration-1000 ${showContent ? 'opacity-100' : 'opacity-0'}`}>
         {/* Sun */}
@@ -61,8 +67,8 @@ const Welcome = () => {
           {/* Text Area */}
           <div className="-mt-8 md:-mt-4 animate-fade-in-up z-30" style={{ animationDelay: "0.6s" }}>
             <h1
-              className="text-4xl md:text-5xl lg:text-6xl text-primary drop-shadow-md"
-              style={{ fontFamily: "'TharuDigitalNikini', serif" }}
+              className="text-4xl md:text-5xl lg:text-6xl text-primary drop-shadow-md leading-[1.3]"
+              style={{ fontFamily: "'4u-arjun', serif" }}
             >
               සිංහල අවුරුදු නැකත් සීට්ටුව
             </h1>
@@ -73,7 +79,7 @@ const Welcome = () => {
             <button
               onClick={() => triggerTransition("/nakath")}
               className="relative group px-10 py-3 rounded-full bg-gradient-to-b from-[#d38e36] to-[#b3631a] text-white/90 font-bold text-lg md:text-xl shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-0.5 border border-[#8e5218]/40 flex items-center justify-center overflow-hidden"
-              style={{ fontFamily: "'TharuDigitalNikini', serif", letterSpacing: "1px" }}
+              style={{ fontFamily: "'4u-arjun', serif", letterSpacing: "1px" }}
             >
               <span className="relative z-10">නැකත් සීට්ටුව බලන්න</span>
             </button>
