@@ -90,16 +90,16 @@ const Index = () => {
   return (
     <div
       className="min-h-screen relative overflow-hidden"
-      style={{ backgroundColor: '#f3ede1' }}
+      style={{ backgroundColor: '#EEF0D9' }}
     >
       {/* Girl on left */}
       <div className="hidden md:block fixed bottom-0 left-0 w-40 lg:w-52 2xl:w-72 z-20">
-        <img src={girl} alt="Girl" className="w-full" />
+        <img src={girl} alt="Girl" loading="lazy" className="w-full" />
       </div>
 
       {/* Boy on right */}
       <div className="hidden md:block fixed bottom-0 right-0 w-40 lg:w-52 2xl:w-72 z-20">
-        <img src={boy} alt="Boy" className="w-full" />
+        <img src={boy} alt="Boy" loading="lazy" className="w-full" />
       </div>
 
       {/* Raban Video Overlay - 1600px Container on Desktop */}
@@ -120,7 +120,7 @@ const Index = () => {
         {/* Title */}
         <div className="text-center pt-8 md:pt-12 2xl:pt-16 mb-6 md:mb-10 2xl:mb-16 animate-fade-in-up">
           <p
-            className="text-4xl md:text-6xl 2xl:text-7xl font-bold mt-4 animate-fade-in-up tracking-wide leading-[1.3]"
+            className="text-4xl md:text-6xl 2xl:text-7xl font-bold mt-4 animate-fade-in-up tracking-wide leading-relaxed md:leading-[1.3]"
             style={{ fontFamily: "'4u-arjun', serif", color: '#cc9547' }}
           >
             සිංහල අලුත් අවුරුදු උදාවීමට දැන්
@@ -135,7 +135,7 @@ const Index = () => {
         {/* Timeline Container */}
         <div ref={containerRef} className="relative w-full max-w-4xl 2xl:max-w-[1600px] mx-auto px-4 md:px-0 mt-8 mb-20 2xl:mb-40 2xl:px-12">
           <h2
-            className="text-3xl md:text-5xl 2xl:text-8xl font-bold mb-8 md:mb-12 2xl:mb-24 text-center animate-fade-in-up"
+            className="text-4xl md:text-5xl 2xl:text-8xl font-bold mb-8 md:mb-12 2xl:mb-24 text-center animate-fade-in-up leading-relaxed md:leading-normal"
             style={{ fontFamily: "'4u-arjun', serif", color: '#cc9547' }}
           >
             සිංහල අවුරුදු චාරිත්ර

@@ -1,8 +1,12 @@
 
-import ira from "@/assets/ira.png";
 import men from "@/assets/men.png";
 import women from "@/assets/women.png";
-import back5 from "@/assets/back5.png";
+import ira from "@/assets/ira.png";
+import f1 from "@/assets/f1 1.png";
+import f2 from "@/assets/f2 11.png";
+import mn10 from "@/assets/mn10 1.png";
+import mn12 from "@/assets/mn12 1.png";
+import mn13 from "@/assets/mn13 1.png";
 
 import { useNavigate } from "react-router-dom";
 import FireworkEffect from "@/components/FireworkEffect";
@@ -17,18 +21,60 @@ const Welcome = () => {
 
   return (
     <div
-      className="min-h-screen relative overflow-hidden flex flex-col items-center justify-center bg-cover bg-center bg-no-repeat"
-      style={{ backgroundImage: `url(${back5})` }}
+      className="min-h-screen relative overflow-hidden flex flex-col items-center justify-center"
+      style={{ backgroundColor: '#EEF0D9' }}
     >
       <FireworkEffect onBurst={() => setShowContent(true)} />
 
 
 
       <div className={`transition-all duration-1000 ${showContent ? 'opacity-100' : 'opacity-0'}`}>
-        {/* Sun (Ira) */}
-        <div className="absolute top-0 md:top-4 lg:top-8 left-0 right-0 mx-auto md:right-auto md:mx-0 md:left-[-5%] lg:left-[0%] w-64 md:w-80 lg:w-[28rem] z-10 pointer-events-none flex justify-center md:block">
-          <img src={ira} alt="Ira" className="w-full drop-shadow-2xl" />
+        {/* Top Center Decoration */}
+        <div className="absolute top-8 left-1/2 -translate-x-1/2 w-full max-w-[400px] z-10 pointer-events-none flex justify-center md:hidden">
+          <img 
+            src={f1} 
+            alt="" 
+            className="w-full drop-shadow-lg" 
+          />
         </div>
+
+        {/* Desktop Top Center Decoration */}
+        <div className="hidden md:flex absolute top-12 left-1/2 -translate-x-1/2 w-full max-w-[600px] z-10 pointer-events-none justify-center">
+          <img 
+            src={f2} 
+            alt="" 
+            className="w-full drop-shadow-lg" 
+          />
+        </div>
+
+        {/* Top Left Decoration */}
+        <div className="absolute top-0 left-0 lg:left-4 w-[317px] h-[451px] md:w-[400px] md:h-auto lg:w-[505px] lg:h-[719px] z-10 pointer-events-none">
+          <img 
+            src={mn10} 
+            alt="" 
+            className="w-full h-full object-contain drop-shadow-lg" 
+          />
+        </div>
+
+        {/* Bottom Right Decoration */}
+        <div className="absolute bottom-0 right-0 w-[300px] h-[375px] md:hidden z-10 pointer-events-none">
+          <img 
+            src={mn12} 
+            alt="" 
+            className="w-full h-full object-contain drop-shadow-lg" 
+          />
+        </div>
+
+        {/* Desktop Bottom Right Decoration */}
+        <div className="hidden md:block absolute top-0 right-0 w-64 lg:w-[652px] h-full z-10 pointer-events-none">
+          <img 
+            src={mn13} 
+            alt="" 
+            className="w-full h-full object-cover drop-shadow-lg" 
+          />
+        </div>
+
+
 
 
 
@@ -39,35 +85,32 @@ const Welcome = () => {
           {/* Characters */}
           <div className="flex w-full justify-between items-end mt-28 mb-16 md:-mt-24 md:mb-8 px-6 md:px-12 lg:px-20 animate-fade-in-up" style={{ animationDelay: "0.2s" }}>
             {/* Men image */}
-            <div className="w-48 md:w-64 lg:w-72 translate-x-6 md:translate-x-0">
-              <img src={men} alt="Men" className="w-full drop-shadow-xl" />
+            <div className="w-[293px] h-[439px] md:w-80 md:h-auto lg:w-[400px] lg:h-auto translate-x-4 md:-translate-x-24 lg:-translate-x-48 relative z-20">
+              <img src={men} alt="Men" loading="eager" className="w-full h-full object-contain drop-shadow-xl" />
+            </div>
+
+            {/* Ira image in between */}
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-[40%] w-48 md:w-80 lg:w-[500px] z-10 pointer-events-none flex justify-center">
+              <img 
+                src={ira} 
+                alt="Ira" 
+                className="w-full drop-shadow-2xl animate-float" 
+              />
             </div>
 
             {/* Women image */}
-            <div className="w-48 md:w-64 lg:w-72 -translate-x-6 md:translate-x-0">
-              <img src={women} alt="Women" className="w-full drop-shadow-xl" />
+            <div className="w-[293px] h-[439px] md:w-80 md:h-auto lg:w-[400px] lg:h-auto -translate-x-4 md:translate-x-24 lg:translate-x-48 relative z-20">
+              <img src={women} alt="Women" loading="eager" className="w-full h-full object-contain drop-shadow-xl" />
             </div>
           </div>
 
-          {/* Text Area */}
-          <div className="-mt-8 md:mt-4 animate-fade-in-up z-30" style={{ animationDelay: "0.6s" }}>
-            <h1
-              className="text-4xl md:text-5xl lg:text-6xl text-white font-semibold drop-shadow-lg"
-              style={{ fontFamily: "'pawana', serif", wordSpacing: "0.5rem" }}
-            >
-              <span className="block mb-2 md:mb-6">අවුරුදු</span>
-              <span className="block">නැකත් සීට්ටුව</span>
-            </h1>
-          </div>
-
-          {/* CTA Button */}
-          <div className="mt-12 md:mt-8 animate-fade-in-up z-30 flex justify-center" style={{ animationDelay: "0.8s" }}>
+          {/* Glassmorphism CTA Button */}
+          <div className="mt-8 md:mt-12 animate-fade-in-up z-30 flex justify-center" style={{ animationDelay: "0.8s" }}>
             <button
               onClick={() => triggerTransition("/nakath")}
-              className="relative group px-10 py-3 rounded-full bg-gradient-to-b from-[#d38e36] to-[#b3631a] text-white/90 font-bold text-lg md:text-xl shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-0.5 border border-[#8e5218]/40 flex items-center justify-center overflow-hidden"
-              style={{ fontFamily: "'4u-arjun', serif", letterSpacing: "1px" }}
+              className="px-10 py-4 md:px-14 md:py-6 rounded-[2rem] bg-white/20 backdrop-blur-md border border-white/30 shadow-xl transition-all duration-300 active:scale-95 hover:bg-white/30"
             >
-              <span className="relative z-10">නැකත් සීට්ටුව බලන්න</span>
+              <img src={f2} alt="Go to Nakath" className="w-40 md:w-56 h-auto" />
             </button>
           </div>
         </div>

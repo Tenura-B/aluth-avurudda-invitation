@@ -114,13 +114,14 @@ const TimelineCard: React.FC<TimelineCardProps> = ({
         {/* Right Side: Image/Video Container */}
          <div className={`relative ${isCarousel ? '2xl:w-1/2' : 'w-full'}`}>
            <div
-             className="my-4 overflow-hidden rounded-xl relative group cursor-pointer max-w-md 2xl:max-w-full 2xl:my-0 bg-amber-950/5"
+             className="my-4 overflow-hidden rounded-xl relative group cursor-pointer max-w-md 2xl:max-w-full 2xl:my-0"
              onMouseEnter={() => setIsHovering(true)}
              onMouseLeave={() => setIsHovering(false)}
            >
             <img 
               src={image || kiri} 
               alt="Thumbnail" 
+              loading="lazy"
               className={`w-full ${mobileHeight || 'h-64'} md:h-80 lg:h-96 2xl:h-[45rem] object-cover transition-all duration-700 ${video && isHovering ? 'opacity-0 scale-105' : 'opacity-100 scale-100'}`}
             />
             {video && (
