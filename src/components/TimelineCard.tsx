@@ -15,6 +15,7 @@ interface TimelineCardProps {
   image?: string;
   video?: string;
   mobileHeight?: string;
+  isCarousel?: boolean;
 }
 
 const TimelineCard: React.FC<TimelineCardProps> = ({
@@ -26,6 +27,7 @@ const TimelineCard: React.FC<TimelineCardProps> = ({
   image,
   video,
   mobileHeight,
+  isCarousel = false,
 }) => {
   const [timeLeft, setTimeLeft] = useState<{ d: number; h: number; m: number; s: number } | null>(null);
   const [isHovering, setIsHovering] = useState(false);
@@ -84,50 +86,55 @@ const TimelineCard: React.FC<TimelineCardProps> = ({
   }, [targetTime]);
 
   return (
-    <div className="relative flex w-full mb-16 px-4 md:px-0">
-      <div ref={contentRef} className="flex flex-col w-full transition-all duration-700">
-        <h3 className="text-3xl md:text-5xl font-bold leading-tight mb-2" style={{ color: '#cc9547' }}>{sinhala}</h3>
-        <p className="text-base md:text-lg text-secondary font-medium mb-1">{tamil}</p>
+    <div className={`relative flex w-full px-4 md:px-0 ${isCarousel ? 'mb-0' : 'mb-16 2xl:mb-24'}`}>
+      <div ref={contentRef} className={`flex w-full transition-all duration-700 ${isCarousel ? 'flex-col 2xl:flex-row 2xl:items-center 2xl:gap-16' : 'flex-col'}`}>
+        {/* Left Side: Details */}
+        <div className={`flex flex-col ${isCarousel ? '2xl:w-1/2 2xl:text-left' : 'w-full'}`}>
+          <h3 className="text-3xl md:text-5xl 2xl:text-7xl font-bold leading-tight mb-2 2xl:mb-4" style={{ color: '#cc9547' }}>{sinhala}</h3>
+          <p className="text-base md:text-lg 2xl:text-3xl text-secondary font-medium mb-1 2xl:mb-4">{tamil}</p>
 
-        {/* Boxed Image/Video Container */}
-        <div
-          className="my-4 overflow-hidden rounded-xl relative group cursor-pointer max-w-md bg-amber-950/5"
-          onMouseEnter={() => setIsHovering(true)}
-          onMouseLeave={() => setIsHovering(false)}
-        >
-          <img 
-            src={image || kiri} 
-            alt="Thumbnail" 
-            className={`w-full ${mobileHeight || 'h-64'} md:h-80 lg:h-96 object-cover transition-all duration-700 ${video && isHovering ? 'opacity-0 scale-105' : 'opacity-100 scale-100'}`}
-          />
-          {video && (
-            <video
-              ref={videoRef}
-              src={video}
-              muted
-              loop
-              playsInline
-              className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ${isHovering ? 'opacity-100' : 'opacity-0'}`}
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 mt-2 2xl:mt-6 2xl:gap-x-10">
+            <p className="text-accent font-bold text-lg md:text-2xl 2xl:text-4xl tracking-wide">{timeLabel}</p>
+
+            {/* Detailed Text Countdown */}
+            {timeLeft ? (
+              <div className="text-sm font-bold text-primary/80 bg-primary/10 px-4 py-1 rounded-full 2xl:text-xl 2xl:px-8 2xl:py-2">
+                තව {timeLeft.d}d {timeLeft.h}h {timeLeft.m}m {timeLeft.s}s
+              </div>
+            ) : (
+              <span className="text-xs uppercase font-bold text-emerald-700 bg-emerald-50 px-4 py-1 rounded-full 2xl:text-lg 2xl:px-8 2xl:py-2">අවසන්</span>
+            )}
+          </div>
+
+          <p className="text-base md:text-xl 2xl:text-3xl text-muted-foreground mt-6 2xl:mt-10 max-w-3xl 2xl:max-w-full leading-relaxed font-medium">
+            {description}
+          </p>
+        </div>
+
+        {/* Right Side: Image/Video Container */}
+         <div className={`relative ${isCarousel ? '2xl:w-1/2' : 'w-full'}`}>
+           <div
+             className="my-4 overflow-hidden rounded-xl relative group cursor-pointer max-w-md 2xl:max-w-full 2xl:my-0 bg-amber-950/5"
+             onMouseEnter={() => setIsHovering(true)}
+             onMouseLeave={() => setIsHovering(false)}
+           >
+            <img 
+              src={image || kiri} 
+              alt="Thumbnail" 
+              className={`w-full ${mobileHeight || 'h-64'} md:h-80 lg:h-96 2xl:h-[45rem] object-cover transition-all duration-700 ${video && isHovering ? 'opacity-0 scale-105' : 'opacity-100 scale-100'}`}
             />
-          )}
+            {video && (
+              <video
+                ref={videoRef}
+                src={video}
+                muted
+                loop
+                playsInline
+                className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ${isHovering ? 'opacity-100' : 'opacity-0'}`}
+              />
+            )}
+          </div>
         </div>
-
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-2 mt-2">
-          <p className="text-accent font-bold text-lg md:text-2xl tracking-wide">{timeLabel}</p>
-
-          {/* Detailed Text Countdown */}
-          {timeLeft ? (
-            <div className="text-sm font-bold text-primary/80 bg-primary/10 px-4 py-1 rounded-full">
-              තව {timeLeft.d}d {timeLeft.h}h {timeLeft.m}m {timeLeft.s}s
-            </div>
-          ) : (
-            <span className="text-xs uppercase font-bold text-emerald-700 bg-emerald-50 px-4 py-1 rounded-full">අවසන්</span>
-          )}
-        </div>
-
-        <p className="text-base md:text-xl text-muted-foreground mt-6 max-w-3xl leading-relaxed font-medium">
-          {description}
-        </p>
       </div>
     </div>
   );

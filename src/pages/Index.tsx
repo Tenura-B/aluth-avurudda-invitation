@@ -5,6 +5,13 @@ import girl from "@/assets/girl.png";
 import CountdownTimer from "@/components/CountdownTimer";
 import ParchmentClock from "@/components/ParchmentClock";
 import TimelineCard from "@/components/TimelineCard";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel";
 import rabanVideo from "@/assets/raban.mp4";
 import sitting from "@/assets/sitting.jpeg";
 import boilVideo from "@/assets/boil.mp4";
@@ -85,17 +92,17 @@ const Index = () => {
       style={{ backgroundColor: '#f3ede1' }}
     >
       {/* Girl on left */}
-      <div className="hidden md:block fixed bottom-0 left-0 w-40 lg:w-52 z-20">
+      <div className="hidden md:block fixed bottom-0 left-0 w-40 lg:w-52 2xl:w-72 z-20">
         <img src={girl} alt="Girl" className="w-full" />
       </div>
 
       {/* Boy on right */}
-      <div className="hidden md:block fixed bottom-0 right-0 w-40 lg:w-52 z-20">
+      <div className="hidden md:block fixed bottom-0 right-0 w-40 lg:w-52 2xl:w-72 z-20">
         <img src={boy} alt="Boy" className="w-full" />
       </div>
 
-      {/* Raban Video Overlay - Full Width */}
-      <div className="w-full h-[28rem] md:h-[48rem] overflow-hidden animate-fade-in-down z-0 relative">
+      {/* Raban Video Overlay - 1600px Container on Desktop */}
+      <div className="w-full 2xl:max-w-[1600px] 2xl:mx-auto h-[28rem] md:h-[48rem] 2xl:h-auto 2xl:aspect-[21/8] overflow-hidden animate-fade-in-down z-0 relative 2xl:rounded-[3rem] 2xl:mt-12">
         <video
           src={rabanVideo}
           autoPlay
@@ -108,11 +115,11 @@ const Index = () => {
       </div>
 
       {/* Content */}
-      <div className="relative z-10 flex flex-col items-center px-4 py-8 md:py-12 -mt-8 md:-mt-12">
+      <div className="relative z-10 flex flex-col items-center px-4 py-8 md:py-12 2xl:py-20 -mt-8 md:-mt-12 2xl:-mt-16">
         {/* Title */}
-        <div className="text-center pt-8 md:pt-12 mb-6 md:mb-10 animate-fade-in-up">
+        <div className="text-center pt-8 md:pt-12 2xl:pt-16 mb-6 md:mb-10 2xl:mb-16 animate-fade-in-up">
           <p
-            className="text-4xl md:text-6xl font-bold mt-4 animate-fade-in-up tracking-wide leading-[1.3]"
+            className="text-4xl md:text-6xl 2xl:text-7xl font-bold mt-4 animate-fade-in-up tracking-wide leading-[1.3]"
             style={{ fontFamily: "'4u-arjun', serif", color: '#cc9547' }}
           >
             සිංහල අලුත් අවුරුදු උදාවීමට දැන්
@@ -120,22 +127,22 @@ const Index = () => {
         </div>
 
         {/* Real-time Clock and Countdown Overlay */}
-        <div className="w-full -mt-4 md:-mt-8 mb-8 md:mb-12 animate-fade-in" style={{ animationDelay: "0.2s" }}>
+        <div className="w-full -mt-4 md:-mt-8 2xl:-mt-12 mb-8 md:mb-12 2xl:mb-20 animate-fade-in" style={{ animationDelay: "0.2s" }}>
           <ParchmentClock />
         </div>
 
         {/* Timeline Container */}
-        <div ref={containerRef} className="relative w-full max-w-4xl mx-auto px-4 md:px-0 mt-8 mb-20">
+        <div ref={containerRef} className="relative w-full max-w-4xl 2xl:max-w-[1600px] mx-auto px-4 md:px-0 mt-8 mb-20 2xl:mb-40 2xl:px-12">
           <h2
-            className="text-3xl md:text-5xl font-bold mb-8 md:mb-12 text-center animate-fade-in-up"
+            className="text-3xl md:text-5xl 2xl:text-8xl font-bold mb-8 md:mb-12 2xl:mb-24 text-center animate-fade-in-up"
             style={{ fontFamily: "'4u-arjun', serif", color: '#cc9547' }}
           >
             සිංහල අවුරුදු චාරිත්ර
           </h2>
 
 
-          {/* Timeline List */}
-          <div className="space-y-2">
+          {/* Timeline List - Mobile/Tablet Only */}
+          <div className="space-y-2 2xl:hidden">
             {nakathData.map((item, index) => (
               <div
                 key={index}
@@ -145,6 +152,34 @@ const Index = () => {
                 <TimelineCard {...item} />
               </div>
             ))}
+          </div>
+
+          {/* Timeline Carousel - Desktop Only */}
+          <div className="hidden 2xl:block w-full">
+            <Carousel
+              opts={{
+                align: "start",
+                loop: true,
+              }}
+              className="w-full relative px-12"
+            >
+              <CarouselContent className="-ml-12">
+                {nakathData.map((item, index) => (
+                  <CarouselItem key={index} className="pl-12 basis-full">
+                    <div
+                      className="animate-fade-in-up h-full"
+                      style={{ animationDelay: `${index * 0.1 + 0.3}s` }}
+                    >
+                      <TimelineCard {...item} isCarousel={true} />
+                    </div>
+                  </CarouselItem>
+                ))}
+              </CarouselContent>
+              <div className="flex justify-center gap-10 mt-16">
+                <CarouselPrevious className="static translate-y-0 h-20 w-20 border-2 border-[#cc9547] text-[#cc9547] hover:bg-[#cc9547] hover:text-white transition-all duration-300" />
+                <CarouselNext className="static translate-y-0 h-20 w-20 border-2 border-[#cc9547] text-[#cc9547] hover:bg-[#cc9547] hover:text-white transition-all duration-300" />
+              </div>
+            </Carousel>
           </div>
 
           {/* Featured Bottom Image */}
@@ -160,11 +195,11 @@ const Index = () => {
         </div>
 
         {/* Footer */}
-        <div className="mt-20 text-center animate-fade-in-up pb-12" style={{ animationDelay: "1.5s" }}>
-          <p className="font-bold text-xl md:text-3xl drop-shadow-sm" style={{ color: '#cc9547' }}>
+        <div className="mt-20 2xl:mt-32 text-center animate-fade-in-up pb-12 2xl:pb-24" style={{ animationDelay: "1.5s" }}>
+          <p className="font-bold text-xl md:text-3xl 2xl:text-5xl drop-shadow-sm" style={{ color: '#cc9547' }}>
             සුභ අලුත් අවුරුද්දක් වේවා!
           </p>
-          <p className="text-muted-foreground text-sm md:text-base mt-2">
+          <p className="text-muted-foreground text-sm md:text-base 2xl:text-2xl mt-2 2xl:mt-4">
             இனிய புத்தாண்டு நல்வாழ்த்துக்கள்!
           </p>
         </div>
