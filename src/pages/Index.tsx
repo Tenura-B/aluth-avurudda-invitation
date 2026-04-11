@@ -18,9 +18,8 @@ import boilVideo from "@/assets/boil.mp4";
 import mese from "@/assets/mese.jpeg";
 import mesev from "@/assets/mesev.mp4";
 import swing from "@/assets/swing.jpeg";
-import adult from "@/assets/Adult.jpeg";
+import Adult from "@/assets/Adult.jpeg";
 import udawa2 from "@/assets/udawa23.jpeg";
-import nak from "@/assets/nak.jpeg";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -42,6 +41,7 @@ const nakathData = [
     targetTime: "2026-04-14T09:32:00",
     description: "සිංහල හා දෙමළ අලුත් අවුරුදු උදාව",
     image: udawa2,
+    mobileHeight: "h-96",
   },
   {
     sinhala: "ආහාර පිසීම",
@@ -68,6 +68,7 @@ const nakathData = [
     targetTime: "2026-04-14T15:56:00",
     description: "පුණ්‍ය කාලය අවසාන වන බැවින් සුබ මොහොතින් වැඩ කටයුතු ඇරඹිය හැක",
     image: swing,
+    mobileHeight: "h-96",
   },
   {
     sinhala: "හිස තෙල් ගෑම",
@@ -75,7 +76,7 @@ const nakathData = [
     timeLabel: "2026 අප්‍රේල් 15 - පෙ.ව. 06:55",
     targetTime: "2026-04-15T06:55:00",
     description: "පච්ච වර්ණ වස්ත්‍රාභරණයෙන් සැරසී නැගෙනහිර දිශාව බලා හිස තෙල් ගෑම සිදු කිරීම",
-    image: adult,
+    image: Adult,
   },
 ];
 
@@ -182,16 +183,7 @@ const Index = () => {
             </Carousel>
           </div>
 
-          {/* Featured Bottom Image */}
-          <div className="mt-16 mb-8 animate-fade-in-up" style={{ animationDelay: "1s" }}>
-            <div className="overflow-hidden rounded-2xl">
-              <img 
-                src={nak} 
-                alt="Auspicious Summary" 
-                className="w-full h-auto object-cover hover:scale-105 transition-transform duration-1000"
-              />
-            </div>
-          </div>
+
         </div>
 
         {/* Footer */}
