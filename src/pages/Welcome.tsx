@@ -35,9 +35,9 @@ const Welcome = () => {
 
 
         {/* Main content */}
-        <div className="relative z-20 flex flex-col items-center text-center px-4 w-full max-w-5xl mt-20 md:mt-32">
+        <div className="relative z-20 flex flex-col items-center text-center px-4 w-full max-w-5xl mt-20 md:mt-16">
           {/* Characters */}
-          <div className="flex w-full justify-between items-end mt-28 mb-16 md:mt-0 md:mb-8 px-6 md:px-12 lg:px-20 animate-fade-in-up" style={{ animationDelay: "0.2s" }}>
+          <div className="flex w-full justify-between items-end mt-28 mb-16 md:-mt-24 md:mb-8 px-6 md:px-12 lg:px-20 animate-fade-in-up" style={{ animationDelay: "0.2s" }}>
             {/* Men image */}
             <div className="w-48 md:w-64 lg:w-72 translate-x-6 md:translate-x-0">
               <img src={men} alt="Men" className="w-full drop-shadow-xl" />
@@ -50,12 +50,13 @@ const Welcome = () => {
           </div>
 
           {/* Text Area */}
-          <div className="-mt-8 md:-mt-4 animate-fade-in-up z-30" style={{ animationDelay: "0.6s" }}>
+          <div className="-mt-8 md:mt-4 animate-fade-in-up z-30" style={{ animationDelay: "0.6s" }}>
             <h1
-              className="text-4xl md:text-5xl lg:text-6xl text-white font-semibold drop-shadow-lg leading-[1.8]"
+              className="text-4xl md:text-5xl lg:text-6xl text-white font-semibold drop-shadow-lg"
               style={{ fontFamily: "'pawana', serif", wordSpacing: "0.5rem" }}
             >
-              අවුරුදු <br /> නැකත් සීට්ටුව
+              <span className="block mb-2 md:mb-6">අවුරුදු</span>
+              <span className="block">නැකත් සීට්ටුව</span>
             </h1>
           </div>
 
