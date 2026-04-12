@@ -76,6 +76,8 @@ const CloudTransition: React.FC = () => {
         <img
           src={athu}
           alt=""
+          loading="eager"
+          fetchPriority="high"
           className="w-[150%] max-w-none h-full object-contain -translate-y-12 rotate-[45deg]"
         />
       </div>
@@ -88,6 +90,8 @@ const CloudTransition: React.FC = () => {
         <img
           src={athu}
           alt=""
+          loading="eager"
+          fetchPriority="high"
           className="w-[200%] md:w-[180%] max-w-none h-full object-contain rotate-[180deg] translate-y-4 md:-translate-y-32 -translate-x-[15%] md:translate-x-0"
         />
       </div>

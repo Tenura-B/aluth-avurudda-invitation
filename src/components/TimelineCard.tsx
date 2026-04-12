@@ -16,6 +16,8 @@ interface TimelineCardProps {
   video?: string;
   mobileHeight?: string;
   isCarousel?: boolean;
+  titleImage?: string;
+  titleImageClassName?: string;
 }
 
 const TimelineCard: React.FC<TimelineCardProps> = ({
@@ -28,6 +30,8 @@ const TimelineCard: React.FC<TimelineCardProps> = ({
   video,
   mobileHeight,
   isCarousel = false,
+  titleImage,
+  titleImageClassName,
 }) => {
   const [timeLeft, setTimeLeft] = useState<{ d: number; h: number; m: number; s: number } | null>(null);
   const [isHovering, setIsHovering] = useState(false);
@@ -87,11 +91,24 @@ const TimelineCard: React.FC<TimelineCardProps> = ({
 
   return (
     <div className={`relative flex w-full px-4 md:px-0 ${isCarousel ? 'mb-0' : 'mb-16 2xl:mb-24'}`}>
-      <div ref={contentRef} className={`flex w-full transition-all duration-700 ${isCarousel ? 'flex-col 2xl:flex-row 2xl:items-center 2xl:gap-16' : 'flex-col'}`}>
+      <div ref={contentRef} className={`flex w-full transition-all duration-700 ${isCarousel ? 'flex-col 2xl:flex-row 2xl:items-center 2xl:gap-16' : 'flex-col items-start'}`}>
         {/* Left Side: Details */}
-        <div className={`flex flex-col ${isCarousel ? '2xl:w-1/2 2xl:text-left' : 'w-full'}`}>
-          <h3 className="text-3xl md:text-5xl 2xl:text-7xl font-bold leading-tight mb-2 2xl:mb-4" style={{ color: '#64431a' }}>{sinhala}</h3>
-          <p className="text-base md:text-lg 2xl:text-3xl text-secondary font-medium mb-1 2xl:mb-4">{tamil}</p>
+        <div className={`flex flex-col items-start text-left ${isCarousel ? '2xl:w-1/2' : 'w-full'}`}>
+          {titleImage ? (
+            <div className={`mb-6 2xl:mb-16 w-full max-w-lg md:max-w-2xl 2xl:max-w-4xl flex justify-start items-center ${titleImageClassName || 'h-32 md:h-48 2xl:h-64'}`}>
+              <img 
+                src={titleImage} 
+                alt={sinhala} 
+                className="max-h-full w-auto object-contain drop-shadow-md"
+                loading="lazy"
+              />
+            </div>
+          ) : (
+            <div className="flex flex-col items-start">
+              <h3 className="text-3xl md:text-5xl 2xl:text-7xl font-bold leading-tight mb-2 2xl:mb-4" style={{ color: '#64431a' }}>{sinhala}</h3>
+              <p className="text-base md:text-lg 2xl:text-3xl text-secondary font-medium mb-1 2xl:mb-4">{tamil}</p>
+            </div>
+          )}
 
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 mt-2 2xl:mt-6 2xl:gap-x-10">
             <p className="text-accent font-bold text-lg md:text-2xl 2xl:text-4xl tracking-wide">{timeLabel}</p>
@@ -131,6 +148,7 @@ const TimelineCard: React.FC<TimelineCardProps> = ({
                 muted
                 loop
                 playsInline
+                preload="none"
                 className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ${isHovering ? 'opacity-100' : 'opacity-0'}`}
               />
             )}

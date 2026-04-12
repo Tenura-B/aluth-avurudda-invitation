@@ -34,6 +34,8 @@ const Welcome = () => {
           <img 
             src={f1} 
             alt="" 
+            fetchPriority="high"
+            loading="eager"
             className="w-full drop-shadow-lg" 
           />
         </div>
@@ -43,6 +45,8 @@ const Welcome = () => {
           <img 
             src={f1} 
             alt="" 
+            fetchPriority="high"
+            loading="eager"
             className="w-full drop-shadow-lg" 
           />
         </div>
@@ -52,6 +56,7 @@ const Welcome = () => {
           <img 
             src={mn10} 
             alt="" 
+            loading="eager"
             className="w-full h-full object-contain drop-shadow-lg" 
           />
         </div>
@@ -61,6 +66,7 @@ const Welcome = () => {
           <img 
             src={mn12} 
             alt="" 
+            loading="lazy"
             className="w-full h-full object-contain drop-shadow-lg" 
           />
         </div>
@@ -70,6 +76,7 @@ const Welcome = () => {
           <img 
             src={mn13} 
             alt="" 
+            loading="eager"
             className="w-full h-full object-cover drop-shadow-lg" 
           />
         </div>
@@ -86,7 +93,7 @@ const Welcome = () => {
           <div className="flex w-full justify-between items-end mt-28 mb-16 md:-mt-16 md:mb-8 px-6 md:px-12 lg:px-20 animate-fade-in-up" style={{ animationDelay: "0.2s" }}>
             {/* Men image */}
             <div className="w-[293px] h-[439px] md:w-80 md:h-auto lg:w-[400px] lg:h-auto translate-x-4 md:-translate-x-24 lg:-translate-x-48 relative z-20">
-              <img src={men} alt="Men" loading="eager" className="w-full h-full object-contain drop-shadow-xl" />
+              <img src={men} alt="Men" loading="eager" fetchPriority="high" className="w-full h-full object-contain drop-shadow-xl" />
             </div>
 
             {/* Ira image in between */}
@@ -94,13 +101,15 @@ const Welcome = () => {
               <img 
                 src={ira} 
                 alt="Ira" 
+                loading="eager"
+                fetchPriority="high"
                 className="w-full drop-shadow-2xl animate-float" 
               />
             </div>
 
             {/* Women image */}
             <div className="w-[293px] h-[439px] md:w-80 md:h-auto lg:w-[400px] lg:h-auto -translate-x-4 md:translate-x-24 lg:translate-x-48 relative z-20">
-              <img src={women} alt="Women" loading="eager" className="w-full h-full object-contain drop-shadow-xl" />
+              <img src={women} alt="Women" loading="eager" fetchPriority="high" className="w-full h-full object-contain drop-shadow-xl" />
             </div>
           </div>
 
@@ -110,7 +119,7 @@ const Welcome = () => {
               onClick={() => triggerTransition("/nakath")}
               className="px-10 py-4 md:px-14 md:py-6 rounded-[2rem] bg-white/20 backdrop-blur-md border border-white/30 shadow-xl transition-all duration-300 active:scale-95 hover:bg-white/30"
             >
-              <img src={f2} alt="Go to Nakath" className="w-40 md:w-56 h-auto" />
+              <img src={f2} alt="Go to Nakath" loading="lazy" className="w-40 md:w-56 h-auto" />
             </button>
           </div>
         </div>

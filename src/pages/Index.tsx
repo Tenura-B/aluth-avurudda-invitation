@@ -21,6 +21,18 @@ import swing from "@/assets/swing.jpeg";
 import Adult from "@/assets/Adult.jpeg";
 import udawa2 from "@/assets/udawa23.jpeg";
 import jobImage from "@/assets/WhatsApp Image 2026-04-10 at 05.51.02.jpeg";
+
+import titleAharaPisima from "@/assets/titles/ahara pisima 1.png";
+import titleAwuruduUdawimata from "@/assets/titles/awuduruudawimata 1.png";
+import titleCharithra from "@/assets/titles/charithra 1.png";
+import titleHisathel from "@/assets/titles/hisathel 1.png";
+import titlePkalaya from "@/assets/titles/pkalaya 1.png";
+import titleRakiraksha from "@/assets/titles/rakiraksha 1.png";
+import titleUdawa from "@/assets/titles/udawa 1.png";
+import titleWedaAllima from "@/assets/titles/weda allima 1.png";
+import titleWewa from "@/assets/titles/wewa 1.png";
+import cardImage11 from "@/assets/titles/image 11.png";
+
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -34,6 +46,8 @@ const nakathData = [
     targetTime: "2026-04-14T03:08:00",
     description: "මෙදින අපරභාග 03.56 දක්වා (සකලවිධ කාර්යයන්ගෙන් බැහැරව ආගමික වතාවත්වල යෙදිය යුතුය)",
     image: sitting,
+    titleImage: titlePkalaya,
+    titleImageClassName: "h-24 md:h-48 2xl:h-64",
   },
   {
     sinhala: "අලුත් අවුරුදු උදාව",
@@ -42,6 +56,7 @@ const nakathData = [
     targetTime: "2026-04-14T09:32:00",
     description: "සිංහල හා දෙමළ අලුත් අවුරුදු උදාව",
     image: udawa2,
+    titleImage: titleUdawa,
     mobileHeight: "h-96",
   },
   {
@@ -50,6 +65,7 @@ const nakathData = [
     timeLabel: "2026 අප්‍රේල් 14 - පෙ.ව. 10:51",
     targetTime: "2026-04-14T10:51:00",
     description: "රක්ත වර්ණ වස්ත්‍රාභරණයෙන් සැරසී දකුණු දිශාව බලා ලිප් බැඳ ගිනි මොළවා කිරිබත් පිළියෙළ කිරීම",
+    titleImage: titleAharaPisima,
     video: boilVideo,
   },
   {
@@ -57,19 +73,11 @@ const nakathData = [
     tamil: "தொழில் தொடங்குதல், பணம் கையாளுதல் மற்றும் உணவருந்துதல்",
     timeLabel: "2026 අප්‍රේල් 14 - ප.ව. 12:06",
     targetTime: "2026-04-14T12:06:00",
-    description: "දකුණු දිශාව ბලා සියලු වැඩ අල්ලා ගනුදෙනු කොට ආහාර අනුභවය සිදු කිරීම",
+    description: "දකුණු දිශාව බලා සියලු වැඩ අල්ලා ගනුදෙනු කොට ආහාර අනුභවය සිදු කිරීම",
     image: mese,
+    titleImage: titleWedaAllima,
     video: mesev,
     mobileHeight: "h-80",
-  },
-  {
-    sinhala: "පුණ්‍ය කාලය අවසානය",
-    tamil: "புண்ணிய காலம் முடிவு",
-    timeLabel: "2026 අප්‍රේල් 14 - ප.ව. 03:56",
-    targetTime: "2026-04-14T15:56:00",
-    description: "පුණ්‍ය කාලය අවසාන වන බැවින් සුබ මොහොතින් වැඩ කටයුතු ඇරඹිය හැක",
-    image: swing,
-    mobileHeight: "h-96",
   },
   {
     sinhala: "හිස තෙල් ගෑම",
@@ -78,6 +86,8 @@ const nakathData = [
     targetTime: "2026-04-15T06:55:00",
     description: "පච්ච වර්ණ වස්ත්‍රාභරණයෙන් සැරසී නැගෙනහිර දිශාව බලා හිස තෙල් ගෑම සිදු කිරීම",
     image: Adult,
+    titleImage: titleHisathel,
+    titleImageClassName: "h-16 md:h-36 2xl:h-48",
   },
   {
     sinhala: "රැකී රක්ෂා සඳහා පිටත්ව යාම",
@@ -85,7 +95,9 @@ const nakathData = [
     timeLabel: "2026 අප්‍රේල් 16 - පෙ.ව. 06:17",
     targetTime: "2026-04-16T06:17:00",
     description: "නිල් වර්ණ වස්ත්‍රාභරණයෙන් සැරසී නැගෙනහිර දිශාව බලා රැකී රක්ෂා සඳහා පිටත්ව යාම",
-    image: jobImage,
+    image: cardImage11,
+    titleImage: titleRakiraksha,
+    titleImageClassName: "h-28 md:h-36 2xl:h-48",
   },
 ];
 
@@ -119,6 +131,7 @@ const Index = () => {
           muted
           loop
           playsInline
+          preload="auto"
           className="w-full h-full object-cover opacity-80"
           style={{ maskImage: 'linear-gradient(to bottom, black 70%, transparent 100%)', WebkitMaskImage: 'linear-gradient(to bottom, black 70%, transparent 100%)' }}
         />
@@ -127,13 +140,15 @@ const Index = () => {
       {/* Content */}
       <div className="relative z-10 flex flex-col items-center px-4 py-8 md:py-12 2xl:py-20 -mt-8 md:-mt-12 2xl:-mt-16">
         {/* Title */}
-        <div className="text-center pt-8 md:pt-12 2xl:pt-16 mb-6 md:mb-10 2xl:mb-16 animate-fade-in-up">
-          <p
-            className="text-4xl md:text-6xl 2xl:text-7xl font-bold mt-4 animate-fade-in-up tracking-wide leading-relaxed md:leading-[1.3]"
-            style={{ fontFamily: "'apex-a.pura-047-', serif", color: '#64431a' }}
-          >
-            සිංහල අලුත් අවුරුදු උදාවීමට දැන්
-          </p>
+        <div className="w-full max-w-4xl 2xl:max-w-[1600px] mx-auto pt-8 md:pt-12 2xl:pt-16 mb-6 md:mb-10 2xl:mb-16 animate-fade-in-up flex justify-start">
+          <div className="max-w-2xl md:max-w-4xl 2xl:max-w-6xl">
+            <img 
+              src={titleAwuruduUdawimata} 
+              alt="සිංහල අලුත් අවුරුදු උදාවීමට දැන්" 
+              className="w-full h-auto object-contain drop-shadow-xl"
+              fetchPriority="high"
+            />
+          </div>
         </div>
 
         {/* Real-time Clock and Countdown Overlay */}
@@ -142,13 +157,17 @@ const Index = () => {
         </div>
 
         {/* Timeline Container */}
-        <div ref={containerRef} className="relative w-full max-w-4xl 2xl:max-w-[1600px] mx-auto px-4 md:px-0 mt-8 mb-20 2xl:mb-40 2xl:px-12">
-          <h2
-            className="text-4xl md:text-5xl 2xl:text-8xl font-bold mb-8 md:mb-12 2xl:mb-24 text-center animate-fade-in-up leading-relaxed md:leading-normal"
-            style={{ fontFamily: "'4u-arjun', serif", color: '#64431a' }}
-          >
-            සිංහල අවුරුදු චාරිත්ර
-          </h2>
+        <div ref={containerRef} className="relative w-full max-w-4xl 2xl:max-w-[1600px] mx-auto px-4 md:px-0 mt-8 mb-4 md:mb-12 2xl:mb-24 2xl:px-12">
+          <div className="w-full flex justify-start mb-12 md:mb-16 2xl:mb-24">
+            <div className="max-w-3xl md:max-w-5xl 2xl:max-w-[1200px]">
+              <img 
+                src={titleCharithra} 
+                alt="සිංහල අවුරුදු චාරිත්ර" 
+                className="w-full h-auto object-contain drop-shadow-xl"
+                loading="lazy"
+              />
+            </div>
+          </div>
 
 
           {/* Timeline List - Mobile/Tablet Only */}
@@ -196,13 +215,25 @@ const Index = () => {
         </div>
 
         {/* Footer */}
-        <div className="mt-20 2xl:mt-32 text-center animate-fade-in-up pb-12 2xl:pb-24" style={{ animationDelay: "1.5s" }}>
-          <p className="font-bold text-xl md:text-3xl 2xl:text-5xl drop-shadow-sm" style={{ color: '#64431a' }}>
-            සුභ අලුත් අවුරුද්දක් වේවා!
-          </p>
-          <p className="text-muted-foreground text-sm md:text-base 2xl:text-2xl mt-2 2xl:mt-4">
-            இனிய புத்தாண்டு நல்வாழ்த்துக்கள்!
-          </p>
+        <div className="mt-0 md:mt-8 2xl:mt-16 text-center animate-fade-in-up pb-12 2xl:pb-24 flex flex-col items-center" style={{ animationDelay: "1.5s" }}>
+          <div className="max-w-2xl md:max-w-4xl 2xl:max-w-6xl mx-auto -mt-4 md:mt-0">
+            <img 
+              src={titleWewa} 
+              alt="සුභ අලුත් අවුරුද්දක් වේවා!" 
+              className="w-full h-auto object-contain drop-shadow-xl"
+              loading="lazy"
+            />
+          </div>
+
+          {/* Mobile Only: Boy and Girl images */}
+          <div className="flex md:hidden w-full justify-center gap-4 items-end px-2 -mt-8">
+            <div className="w-40 h-auto">
+              <img src={girl} alt="Girl" loading="lazy" className="w-full h-auto" />
+            </div>
+            <div className="w-40 h-auto">
+              <img src={boy} alt="Boy" loading="lazy" className="w-full h-auto" />
+            </div>
+          </div>
         </div>
       </div>
     </div>

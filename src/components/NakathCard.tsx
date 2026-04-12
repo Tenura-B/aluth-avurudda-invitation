@@ -19,6 +19,7 @@ const NakathCard = ({ sinhala, tamil, time, description, icon }: NakathCardProps
         <img 
           src={kiri} 
           alt="Kiri" 
+          loading="lazy"
           className="w-full h-64 md:h-80 lg:h-96 object-cover hover:scale-105 transition-transform duration-700"
         />
       </div>
