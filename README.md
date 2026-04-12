@@ -1,3 +1,2 @@
-# Welcome to your Lovable project
+# Awurudu Project
 
-TODO: Document your project here
