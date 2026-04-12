@@ -69,12 +69,11 @@ jobs:
             docker rm   aluth-avurudda-invitation 2>/dev/null || true
 
             # Start new container
-            # VPS port 3008 → container port 8080
+            # Attached to Nginx Proxy Manager network (no public port needed)
             docker run -d \
               --name aluth-avurudda-invitation \
               --restart unless-stopped \
-              -p 3008:8080 \
-              --workdir ${{ env.APP_DIR }} \
+              --network root_wordpress-internal \
               ${{ secrets.DOCKERHUB_USERNAME }}/aluth-avurudda-invitation:latest
 
             # Remove dangling images to free up disk space
