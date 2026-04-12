@@ -113,11 +113,12 @@ const Welcome = () => {
             </div>
           </div>
 
-          {/* Glassmorphism CTA Button */}
+          {/* Custom Background CTA Button */}
           <div className="mt-8 md:mt-12 animate-fade-in-up z-30 flex justify-center" style={{ animationDelay: "0.8s" }}>
             <button
               onClick={() => triggerTransition("/nakath")}
-              className="px-10 py-4 md:px-14 md:py-6 rounded-[2rem] bg-white/20 backdrop-blur-md border border-white/30 shadow-xl transition-all duration-300 active:scale-95 hover:bg-white/30"
+              className="px-10 py-4 md:px-14 md:py-6 rounded-[2rem] border-2 border-[#64431a]/20 shadow-xl transition-all duration-300 active:scale-95 hover:brightness-105"
+              style={{ backgroundColor: '#ebdbc0' }}
             >
               <img src={f2} alt="Go to Nakath" loading="lazy" className="w-40 md:w-56 h-auto" />
             </button>

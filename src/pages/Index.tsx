@@ -158,8 +158,8 @@ const Index = () => {
 
         {/* Timeline Container */}
         <div ref={containerRef} className="relative w-full max-w-4xl 2xl:max-w-[1600px] mx-auto px-4 md:px-0 mt-8 mb-4 md:mb-12 2xl:mb-24 2xl:px-12">
-          <div className="w-full flex justify-start mb-12 md:mb-16 2xl:mb-24">
-            <div className="max-w-3xl md:max-w-5xl 2xl:max-w-[1200px]">
+          <div className="w-full flex justify-start md:justify-center mb-12 md:mb-16 2xl:mb-24">
+            <div className="max-w-3xl md:max-w-5xl 2xl:max-w-[1200px] flex justify-center">
               <img 
                 src={titleCharithra} 
                 alt="සිංහල අවුරුදු චාරිත්ර" 
