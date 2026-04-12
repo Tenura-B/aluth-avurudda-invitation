@@ -20,6 +20,7 @@ import mesev from "@/assets/mesev.mp4";
 import swing from "@/assets/swing.jpeg";
 import Adult from "@/assets/Adult.jpeg";
 import udawa2 from "@/assets/udawa23.jpeg";
+import jobImage from "@/assets/WhatsApp Image 2026-04-10 at 05.51.02.jpeg";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -78,6 +79,14 @@ const nakathData = [
     description: "පච්ච වර්ණ වස්ත්‍රාභරණයෙන් සැරසී නැගෙනහිර දිශාව බලා හිස තෙල් ගෑම සිදු කිරීම",
     image: Adult,
   },
+  {
+    sinhala: "රැකී රක්ෂා සඳහා පිටත්ව යාම",
+    tamil: "வேலைக்குச் செல்லுதல்",
+    timeLabel: "2026 අප්‍රේල් 16 - පෙ.ව. 06:17",
+    targetTime: "2026-04-16T06:17:00",
+    description: "නිල් වර්ණ වස්ත්‍රාභරණයෙන් සැරසී නැගෙනහිර දිශාව බලා රැකී රක්ෂා සඳහා පිටත්ව යාම",
+    image: jobImage,
+  },
 ];
 
 const Index = () => {
@@ -121,7 +130,7 @@ const Index = () => {
         <div className="text-center pt-8 md:pt-12 2xl:pt-16 mb-6 md:mb-10 2xl:mb-16 animate-fade-in-up">
           <p
             className="text-4xl md:text-6xl 2xl:text-7xl font-bold mt-4 animate-fade-in-up tracking-wide leading-relaxed md:leading-[1.3]"
-            style={{ fontFamily: "'4u-arjun', serif", color: '#cc9547' }}
+            style={{ fontFamily: "'apex-a.pura-047-', serif", color: '#64431a' }}
           >
             සිංහල අලුත් අවුරුදු උදාවීමට දැන්
           </p>
@@ -136,7 +145,7 @@ const Index = () => {
         <div ref={containerRef} className="relative w-full max-w-4xl 2xl:max-w-[1600px] mx-auto px-4 md:px-0 mt-8 mb-20 2xl:mb-40 2xl:px-12">
           <h2
             className="text-4xl md:text-5xl 2xl:text-8xl font-bold mb-8 md:mb-12 2xl:mb-24 text-center animate-fade-in-up leading-relaxed md:leading-normal"
-            style={{ fontFamily: "'4u-arjun', serif", color: '#cc9547' }}
+            style={{ fontFamily: "'4u-arjun', serif", color: '#64431a' }}
           >
             සිංහල අවුරුදු චාරිත්ර
           </h2>
@@ -188,7 +197,7 @@ const Index = () => {
 
         {/* Footer */}
         <div className="mt-20 2xl:mt-32 text-center animate-fade-in-up pb-12 2xl:pb-24" style={{ animationDelay: "1.5s" }}>
-          <p className="font-bold text-xl md:text-3xl 2xl:text-5xl drop-shadow-sm" style={{ color: '#cc9547' }}>
+          <p className="font-bold text-xl md:text-3xl 2xl:text-5xl drop-shadow-sm" style={{ color: '#64431a' }}>
             සුභ අලුත් අවුරුද්දක් වේවා!
           </p>
           <p className="text-muted-foreground text-sm md:text-base 2xl:text-2xl mt-2 2xl:mt-4">

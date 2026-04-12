@@ -90,7 +90,7 @@ const TimelineCard: React.FC<TimelineCardProps> = ({
       <div ref={contentRef} className={`flex w-full transition-all duration-700 ${isCarousel ? 'flex-col 2xl:flex-row 2xl:items-center 2xl:gap-16' : 'flex-col'}`}>
         {/* Left Side: Details */}
         <div className={`flex flex-col ${isCarousel ? '2xl:w-1/2 2xl:text-left' : 'w-full'}`}>
-          <h3 className="text-3xl md:text-5xl 2xl:text-7xl font-bold leading-tight mb-2 2xl:mb-4" style={{ color: '#cc9547' }}>{sinhala}</h3>
+          <h3 className="text-3xl md:text-5xl 2xl:text-7xl font-bold leading-tight mb-2 2xl:mb-4" style={{ color: '#64431a' }}>{sinhala}</h3>
           <p className="text-base md:text-lg 2xl:text-3xl text-secondary font-medium mb-1 2xl:mb-4">{tamil}</p>
 
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 mt-2 2xl:mt-6 2xl:gap-x-10">

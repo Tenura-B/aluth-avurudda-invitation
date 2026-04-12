@@ -41,7 +41,7 @@ const Welcome = () => {
         {/* Desktop Top Center Decoration */}
         <div className="hidden md:flex absolute top-12 left-1/2 -translate-x-1/2 w-full max-w-[600px] z-10 pointer-events-none justify-center">
           <img 
-            src={f2} 
+            src={f1} 
             alt="" 
             className="w-full drop-shadow-lg" 
           />
@@ -81,9 +81,9 @@ const Welcome = () => {
 
 
         {/* Main content */}
-        <div className="relative z-20 flex flex-col items-center text-center px-4 w-full max-w-5xl mt-20 md:mt-16">
+        <div className="relative z-20 flex flex-col items-center text-center px-4 w-full max-w-5xl mt-20 md:mt-24">
           {/* Characters */}
-          <div className="flex w-full justify-between items-end mt-28 mb-16 md:-mt-24 md:mb-8 px-6 md:px-12 lg:px-20 animate-fade-in-up" style={{ animationDelay: "0.2s" }}>
+          <div className="flex w-full justify-between items-end mt-28 mb-16 md:-mt-16 md:mb-8 px-6 md:px-12 lg:px-20 animate-fade-in-up" style={{ animationDelay: "0.2s" }}>
             {/* Men image */}
             <div className="w-[293px] h-[439px] md:w-80 md:h-auto lg:w-[400px] lg:h-auto translate-x-4 md:-translate-x-24 lg:-translate-x-48 relative z-20">
               <img src={men} alt="Men" loading="eager" className="w-full h-full object-contain drop-shadow-xl" />

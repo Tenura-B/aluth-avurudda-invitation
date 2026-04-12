@@ -16,7 +16,14 @@
 
 @font-face {
   font-family: 'pawana';
-  src: url('/fonts/dl-malathi.ttf') format('truetype');
+  src: url('/fonts/pawana.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'apex-a.pura-047-';
+  src: url('/fonts/apex-a.pura-047-.ttf') format('truetype');
   font-weight: normal;
   font-style: normal;
 }
