@@ -9,7 +9,6 @@ import mn12 from "@/assets/mn12 1.png";
 import mn13 from "@/assets/mn13 1.png";
 
 import { useNavigate } from "react-router-dom";
-import FireworkEffect from "@/components/FireworkEffect";
  
 import { useState } from "react";
 import { useCloudTransition } from "@/hooks/useCloudTransition.tsx";
@@ -17,18 +16,14 @@ import { useCloudTransition } from "@/hooks/useCloudTransition.tsx";
 const Welcome = () => {
   const navigate = useNavigate();
   const { triggerTransition } = useCloudTransition();
-  const [showContent, setShowContent] = useState(false);
+  const [showContent, setShowContent] = useState(true);
 
   return (
     <div
       className="min-h-screen relative overflow-hidden flex flex-col items-center justify-center"
       style={{ backgroundColor: '#EEF0D9' }}
     >
-      <FireworkEffect onBurst={() => setShowContent(true)} />
-
-
-
-      <div className={`transition-all duration-1000 ${showContent ? 'opacity-100' : 'opacity-0'}`}>
+      <div className={`transition-all duration-1000 opacity-100`}>
         {/* Top Center Decoration */}
         <div className="absolute top-8 left-1/2 -translate-x-1/2 w-full max-w-[400px] z-10 pointer-events-none flex justify-center md:hidden">
           <img 
@@ -92,7 +87,7 @@ const Welcome = () => {
           {/* Characters */}
           <div className="flex w-full justify-between items-end mt-28 mb-16 md:-mt-16 md:mb-8 px-6 md:px-12 lg:px-20 animate-fade-in-up" style={{ animationDelay: "0.2s" }}>
             {/* Men image */}
-            <div className="w-[293px] h-[439px] md:w-80 md:h-auto lg:w-[400px] lg:h-auto translate-x-4 md:-translate-x-24 lg:-translate-x-48 relative z-20">
+            <div className="w-[293px] h-[439px] md:w-80 md:h-[480px] lg:w-[400px] lg:h-[600px] translate-x-4 md:-translate-x-24 lg:-translate-x-48 relative z-20">
               <img src={men} alt="Men" loading="eager" fetchPriority="high" className="w-full h-full object-contain drop-shadow-xl" />
             </div>
 
@@ -108,7 +103,7 @@ const Welcome = () => {
             </div>
 
             {/* Women image */}
-            <div className="w-[293px] h-[439px] md:w-80 md:h-auto lg:w-[400px] lg:h-auto -translate-x-4 md:translate-x-24 lg:translate-x-48 relative z-20">
+            <div className="w-[293px] h-[439px] md:w-80 md:h-[480px] lg:w-[400px] lg:h-[600px] -translate-x-4 md:translate-x-24 lg:translate-x-48 relative z-20">
               <img src={women} alt="Women" loading="eager" fetchPriority="high" className="w-full h-full object-contain drop-shadow-xl" />
             </div>
           </div>
