@@ -125,7 +125,12 @@ const Welcome = () => {
           </div>
         </div>
 
-
+        {/* Footer Credits */}
+        <div className="absolute bottom-4 left-0 w-full px-6 flex justify-center text-[11px] md:text-base text-[#64431a]/60 z-40 font-medium">
+          <div>
+            © <a href="https://sphiriadigital.com" target="_blank" rel="noopener noreferrer" className="hover:underline">sphiriadigital.com</a>
+          </div>
+        </div>
       </div>
     </div>
   );

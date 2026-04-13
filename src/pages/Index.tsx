@@ -16,7 +16,7 @@ import rabanVideo from "@/assets/raban.mp4";
 import sitting from "@/assets/sitting.jpeg";
 import boilVideo from "@/assets/boil.mp4";
 import mese from "@/assets/mese.jpeg";
-import mesev from "@/assets/mesev.mp4";
+import lipVideo from "@/assets/lip.mp4";
 import swing from "@/assets/swing.jpeg";
 import Adult from "@/assets/Adult.jpeg";
 import udawa2 from "@/assets/udawa23.jpeg";
@@ -76,7 +76,7 @@ const nakathData = [
     description: "දකුණු දිශාව බලා සියලු වැඩ අල්ලා ගනුදෙනු කොට ආහාර අනුභවය සිදු කිරීම",
     image: mese,
     titleImage: titleWedaAllima,
-    video: mesev,
+    video: lipVideo,
     mobileHeight: "h-80",
   },
   {
@@ -232,6 +232,13 @@ const Index = () => {
             </div>
             <div className="w-40 h-auto">
               <img src={boy} alt="Boy" loading="lazy" className="w-full h-auto" />
+            </div>
+          </div>
+
+          {/* Footer Credits */}
+          <div className="w-full mt-12 px-6 flex justify-center text-[11px] md:text-base text-[#64431a]/60 font-medium border-t border-[#64431a]/10 pt-4">
+            <div>
+              © <a href="https://sphiriadigital.com" target="_blank" rel="noopener noreferrer" className="hover:underline">sphiriadigital.com</a>
             </div>
           </div>
         </div>
