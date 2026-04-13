@@ -16,7 +16,7 @@ import rabanVideo from "@/assets/raban.mp4";
 import sitting from "@/assets/sitting.jpeg";
 import boilVideo from "@/assets/boil.mp4";
 import mese from "@/assets/mese.jpeg";
-import lipVideo from "@/assets/lip.mp4";
+import mesev from "@/assets/mesev.mp4";
 import swing from "@/assets/swing.jpeg";
 import Adult from "@/assets/Adult.jpeg";
 import udawa2 from "@/assets/udawa23.jpeg";
@@ -76,7 +76,7 @@ const nakathData = [
     description: "දකුණු දිශාව බලා සියලු වැඩ අල්ලා ගනුදෙනු කොට ආහාර අනුභවය සිදු කිරීම",
     image: mese,
     titleImage: titleWedaAllima,
-    video: lipVideo,
+    video: mesev,
     mobileHeight: "h-80",
   },
   {
@@ -124,7 +124,7 @@ const Index = () => {
       </div>
 
       {/* Raban Video Overlay - 1600px Container on Desktop */}
-      <div className="w-full 2xl:max-w-[1600px] 2xl:mx-auto h-[28rem] md:h-[48rem] 2xl:h-auto 2xl:aspect-[21/8] overflow-hidden animate-fade-in-down z-0 relative 2xl:rounded-[3rem] 2xl:mt-12">
+      <div className="w-full 2xl:max-w-[1600px] 2xl:mx-auto h-[28rem] md:h-[55rem] 2xl:h-[65rem] overflow-hidden animate-fade-in-down z-0 relative 2xl:rounded-[3rem] 2xl:mt-12">
         <video
           src={rabanVideo}
           autoPlay

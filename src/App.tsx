@@ -5,8 +5,8 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { lazy, Suspense } from "react";
 
-const Welcome = lazy(() => import("./pages/Welcome.tsx"));
-const Index = lazy(() => import("./pages/Index.tsx"));
+import Welcome from "./pages/Welcome.tsx";
+import Index from "./pages/Index.tsx";
 const NotFound = lazy(() => import("./pages/NotFound.tsx"));
 
 import { CloudTransitionProvider } from "./hooks/useCloudTransition.tsx";
