@@ -85,7 +85,7 @@ const Welcome = () => {
         {/* Main content */}
         <div className="relative z-20 flex flex-col items-center text-center px-4 w-full max-w-5xl mt-20 md:mt-24">
           {/* Characters */}
-          <div className="flex w-full justify-between items-end mt-28 mb-16 md:-mt-16 md:mb-8 px-6 md:px-12 lg:px-20 animate-fade-in-up" style={{ animationDelay: "0.2s" }}>
+          <div className="flex w-full justify-between items-end mt-20 md:-mt-16 mb-8 md:mb-8 px-6 md:px-12 lg:px-20 animate-fade-in-up" style={{ animationDelay: "0.2s" }}>
             {/* Men image */}
             <div className="w-[293px] h-[439px] md:w-80 md:h-[480px] lg:w-[400px] lg:h-[600px] translate-x-4 md:-translate-x-24 lg:-translate-x-48 relative z-20">
               <img src={men} alt="Men" loading="eager" fetchPriority="high" className="w-full h-full object-contain drop-shadow-xl" />
@@ -109,7 +109,7 @@ const Welcome = () => {
           </div>
 
           {/* Custom Background CTA Button */}
-          <div className="mt-8 md:mt-12 animate-fade-in-up z-30 flex justify-center" style={{ animationDelay: "0.8s" }}>
+          <div className="mt-4 md:mt-12 mb-20 md:mb-0 animate-fade-in-up z-30 flex justify-center" style={{ animationDelay: "0.8s" }}>
             <button
               onClick={() => triggerTransition("/nakath")}
               className="px-10 py-4 md:px-14 md:py-6 rounded-[2rem] border-2 border-[#64431a]/20 shadow-xl transition-all duration-300 active:scale-95 hover:brightness-105"
@@ -121,7 +121,7 @@ const Welcome = () => {
         </div>
 
         {/* Footer Credits */}
-        <div className="absolute bottom-4 left-0 w-full px-6 flex justify-center text-[11px] md:text-base text-[#64431a]/60 z-40 font-medium">
+        <div className="absolute bottom-4 left-0 w-full px-6 flex justify-center md:justify-start text-base md:text-2xl text-[#64431a]/60 z-40 font-medium">
           <div>
             © <a href="https://sphiriadigital.com" target="_blank" rel="noopener noreferrer" className="hover:underline">sphiriadigital.com</a>
           </div>

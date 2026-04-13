@@ -90,7 +90,7 @@ const TimelineCard: React.FC<TimelineCardProps> = ({
   }, [targetTime]);
 
   return (
-    <div className={`relative flex w-full px-4 md:px-0 ${isCarousel ? 'mb-0' : 'mb-16 2xl:mb-24'}`}>
+    <div className={`relative flex w-full px-4 md:px-0 ${isCarousel ? 'mb-0' : 'mb-6 md:mb-16 2xl:mb-24'}`}>
       <div ref={contentRef} className={`flex w-full transition-all duration-700 ${isCarousel ? 'flex-col 2xl:flex-row 2xl:items-center 2xl:gap-16' : 'flex-col items-start'}`}>
         {/* Left Side: Details */}
         <div className={`flex flex-col items-start text-left ${isCarousel ? '2xl:w-1/2' : 'w-full'}`}>
@@ -131,7 +131,7 @@ const TimelineCard: React.FC<TimelineCardProps> = ({
         {/* Right Side: Image/Video Container */}
          <div className={`relative ${isCarousel ? '2xl:w-1/2' : 'w-full'}`}>
            <div
-             className="my-4 overflow-hidden rounded-xl relative group cursor-pointer max-w-md 2xl:max-w-full 2xl:my-0"
+             className="mt-4 mb-2 md:my-4 overflow-hidden rounded-xl relative group cursor-pointer max-w-md 2xl:max-w-full 2xl:my-0"
              onMouseEnter={() => setIsHovering(true)}
              onMouseLeave={() => setIsHovering(false)}
            >

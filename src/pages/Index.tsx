@@ -124,7 +124,7 @@ const Index = () => {
       </div>
 
       {/* Raban Video Overlay - 1600px Container on Desktop */}
-      <div className="w-full 2xl:max-w-[1600px] 2xl:mx-auto h-[28rem] md:h-auto 2xl:h-auto overflow-hidden animate-fade-in-down z-0 relative 2xl:rounded-[3rem] 2xl:mt-12">
+      <div className="w-full 2xl:max-w-[1600px] 2xl:mx-auto h-[32rem] md:h-auto 2xl:h-auto overflow-hidden animate-fade-in-down z-0 relative 2xl:rounded-[3rem] 2xl:mt-12">
         <video
           src={rabanVideo}
           autoPlay
@@ -138,9 +138,9 @@ const Index = () => {
       </div>
 
       {/* Content */}
-      <div className="relative z-10 flex flex-col items-center px-4 pt-0 pb-8 md:py-12 2xl:py-20 -mt-32 md:-mt-12 2xl:-mt-16">
+      <div className="relative z-10 flex flex-col items-center px-4 pt-0 pb-8 md:py-12 2xl:py-20 -mt-64 md:-mt-12 2xl:-mt-16">
         {/* Title */}
-        <div className="w-full max-w-4xl 2xl:max-w-[1600px] mx-auto pt-0 md:pt-12 2xl:pt-16 mb-6 md:mb-10 2xl:mb-16 animate-fade-in-up flex justify-start">
+        <div className="w-full max-w-4xl 2xl:max-w-[1600px] mx-auto pt-0 md:pt-12 2xl:pt-16 mb-6 md:mb-10 2xl:mb-16 animate-fade-in-up flex justify-start md:justify-center">
           <div className="max-w-2xl md:max-w-4xl 2xl:max-w-6xl">
             <img 
               src={titleAwuruduUdawimata} 
@@ -157,8 +157,8 @@ const Index = () => {
         </div>
 
         {/* Timeline Container */}
-        <div ref={containerRef} className="relative w-full max-w-4xl 2xl:max-w-[1600px] mx-auto px-4 md:px-0 mt-8 mb-4 md:mb-12 2xl:mb-24 2xl:px-12">
-          <div className="w-full flex justify-start md:justify-center mb-12 md:mb-16 2xl:mb-24">
+        <div ref={containerRef} className="relative w-full max-w-4xl 2xl:max-w-[1600px] mx-auto px-4 md:px-0 -mt-4 md:mt-8 mb-4 md:mb-12 2xl:mb-24 2xl:px-12">
+          <div className="w-full flex justify-start md:justify-center mb-6 md:mb-16 2xl:mb-24">
             <div className="max-w-3xl md:max-w-5xl 2xl:max-w-[1200px] flex justify-center">
               <img 
                 src={titleCharithra} 
@@ -171,7 +171,7 @@ const Index = () => {
 
 
           {/* Timeline List - Mobile/Tablet Only */}
-          <div className="space-y-2 2xl:hidden">
+          <div className="space-y-0 2xl:hidden">
             {nakathData.map((item, index) => (
               <div
                 key={index}
@@ -236,7 +236,7 @@ const Index = () => {
           </div>
 
           {/* Footer Credits */}
-          <div className="w-full mt-12 px-6 flex justify-center text-[11px] md:text-base text-[#64431a]/60 font-medium border-t border-[#64431a]/10 pt-4">
+            <div className="w-full mt-12 px-6 flex justify-center md:justify-start text-base md:text-2xl text-[#64431a]/60 font-medium border-t border-[#64431a]/10 pt-4">
             <div>
               © <a href="https://sphiriadigital.com" target="_blank" rel="noopener noreferrer" className="hover:underline">sphiriadigital.com</a>
             </div>
