@@ -138,9 +138,9 @@ const Index = () => {
       </div>
 
       {/* Content */}
-      <div className="relative z-10 flex flex-col items-center px-4 py-8 md:py-12 2xl:py-20 -mt-8 md:-mt-12 2xl:-mt-16">
+      <div className="relative z-10 flex flex-col items-center px-4 pt-0 pb-8 md:py-12 2xl:py-20 -mt-32 md:-mt-12 2xl:-mt-16">
         {/* Title */}
-        <div className="w-full max-w-4xl 2xl:max-w-[1600px] mx-auto pt-8 md:pt-12 2xl:pt-16 mb-6 md:mb-10 2xl:mb-16 animate-fade-in-up flex justify-start">
+        <div className="w-full max-w-4xl 2xl:max-w-[1600px] mx-auto pt-0 md:pt-12 2xl:pt-16 mb-6 md:mb-10 2xl:mb-16 animate-fade-in-up flex justify-start">
           <div className="max-w-2xl md:max-w-4xl 2xl:max-w-6xl">
             <img 
               src={titleAwuruduUdawimata} 
