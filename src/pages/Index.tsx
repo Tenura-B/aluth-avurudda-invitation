@@ -92,8 +92,8 @@ const nakathData = [
   {
     sinhala: "රැකී රක්ෂා සඳහා පිටත්ව යාම",
     tamil: "வேலைக்குச் செல்லுதல்",
-    timeLabel: "2026 අප්‍රේල් 16 - පෙ.ව. 06:17",
-    targetTime: "2026-04-16T06:17:00",
+    timeLabel: "2026 අප්‍රේල් 20- පෙ.ව. 06:27",
+    targetTime: "2026-04-20T06:27:00",
     description: "නිල් වර්ණ වස්ත්‍රාභරණයෙන් සැරසී නැගෙනහිර දිශාව බලා රැකී රක්ෂා සඳහා පිටත්ව යාම",
     image: cardImage11,
     titleImage: titleRakiraksha,
@@ -142,9 +142,9 @@ const Index = () => {
         {/* Title */}
         <div className="w-full max-w-4xl 2xl:max-w-[1600px] mx-auto pt-0 md:pt-12 2xl:pt-16 mb-6 md:mb-10 2xl:mb-16 animate-fade-in-up flex justify-start md:justify-center">
           <div className="max-w-2xl md:max-w-4xl 2xl:max-w-6xl">
-            <img 
-              src={titleAwuruduUdawimata} 
-              alt="සිංහල අලුත් අවුරුදු උදාවීමට දැන්" 
+            <img
+              src={titleAwuruduUdawimata}
+              alt="සිංහල අලුත් අවුරුදු උදාවීමට දැන්"
               className="w-full h-auto object-contain drop-shadow-xl"
               fetchPriority="high"
             />
@@ -160,9 +160,9 @@ const Index = () => {
         <div ref={containerRef} className="relative w-full max-w-4xl 2xl:max-w-[1600px] mx-auto px-4 md:px-0 -mt-4 md:mt-8 mb-4 md:mb-12 2xl:mb-24 2xl:px-12">
           <div className="w-full flex justify-start md:justify-center mb-6 md:mb-16 2xl:mb-24">
             <div className="max-w-3xl md:max-w-5xl 2xl:max-w-[1200px] flex justify-center">
-              <img 
-                src={titleCharithra} 
-                alt="සිංහල අවුරුදු චාරිත්ර" 
+              <img
+                src={titleCharithra}
+                alt="සිංහල අවුරුදු චාරිත්ර"
                 className="w-full h-auto object-contain drop-shadow-xl"
                 loading="lazy"
               />
@@ -217,9 +217,9 @@ const Index = () => {
         {/* Footer */}
         <div className="mt-0 md:mt-8 2xl:mt-16 text-center animate-fade-in-up pb-12 2xl:pb-24 flex flex-col items-center" style={{ animationDelay: "1.5s" }}>
           <div className="max-w-2xl md:max-w-4xl 2xl:max-w-6xl mx-auto -mt-4 md:mt-0">
-            <img 
-              src={titleWewa} 
-              alt="සුභ අලුත් අවුරුද්දක් වේවා!" 
+            <img
+              src={titleWewa}
+              alt="සුභ අලුත් අවුරුද්දක් වේවා!"
               className="w-full h-auto object-contain drop-shadow-xl"
               loading="lazy"
             />
@@ -236,7 +236,7 @@ const Index = () => {
           </div>
 
           {/* Footer Credits */}
-            <div className="w-full mt-12 px-6 flex justify-center md:justify-start text-base md:text-2xl text-[#64431a]/60 font-medium border-t border-[#64431a]/10 pt-4">
+          <div className="w-full mt-12 px-6 flex justify-center md:justify-start text-base md:text-2xl text-[#64431a]/60 font-medium border-t border-[#64431a]/10 pt-4">
             <div>
               © <a href="https://sphiriadigital.com" target="_blank" rel="noopener noreferrer" className="hover:underline">sphiriadigital.com</a>
             </div>
